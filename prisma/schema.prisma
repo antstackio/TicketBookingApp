@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model ParkingSession {
+  id            String    @id @default(cuid())
+  vehicleNumber String
+  vehicleType   String    @default("car") // "car" | "bike"
+  entryTime     DateTime  @default(now())
+  exitTime      DateTime?
+  location      String?   // spot number or zone
+  duration      Int?      // minutes, calculated on exit
+  totalCost     Float?
+  ratePerHour   Float     @default(5.0)
+  status        String    @default("active") // "active" | "completed" | "paid"
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
